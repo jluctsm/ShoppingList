@@ -1,0 +1,13 @@
+{
+  "name": "ShoppingList — mes courses",
+  "short_name": "ShoppingList",
+  "description": "Votre liste de courses, simple et pratique.",
+  "lang": "fr-FR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#f6f7f2",
+  "background_color": "#f6f7f2",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Votre liste de courses, simple et pratique.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <title>ShoppingList — mes courses</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#liste" aria-label="ShoppingList, accueil">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Shopping<span class="brand-light">List</span></span>
+      </a>
+      <span class="today" id="todayLabel"></span>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">VOTRE QUOTIDIEN, PLUS SIMPLE</p>
+        <h1>On fait les courses ?</h1>
+        <p class="subhead">Tout ce qu’il vous faut, au même endroit.</p>
+      </div>
+      <div class="basket-art" aria-hidden="true"><span>🥬</span><span>🥖</span><span>🍎</span></div>
+    </section>
+
+    <nav class="tabs" aria-label="Navigation principale">
+      <button class="tab active" data-view="liste">Ma liste <span class="tab-count" id="itemCount">0</span></button>
+      <button class="tab" data-view="stats">Statistiques</button>
+    </nav>
+
+    <section id="listView" class="view">
+      <div class="list-heading">
+        <div><p class="eyebrow">LISTE EN COURS</p><h2 id="listDate"></h2></div>
+        <span class="status-pill"><i></i> En cours</span>
+      </div>
+
+      <label class="store-field"><span>Magasin</span><input id="storeInput" type="text" placeholder="Ex. Carrefour, marché…" autocomplete="organization" maxlength="80"></label>
+
+      <form class="add-form" id="addForm">
+        <label class="sr-only" for="itemInput">Ajouter un article</label>
+        <span class="input-icon" aria-hidden="true">＋</span>
+        <input id="itemInput" type="text" placeholder="Ajouter un article…" autocomplete="off" maxlength="80">
+        <button class="add-button" type="submit">Ajouter</button>
+      </form>
+
+      <div class="voice-row">
+        <button class="voice-button" id="voiceButton" type="button"><span class="mic-icon">◉</span><span id="voiceLabel">Parler ou dicter</span></button>
+        <span class="voice-hint">Dites « ajouter du lait » ou « supprimer le lait »</span>
+      </div>
+      <p class="voice-feedback" id="voiceFeedback" role="status" aria-live="polite"></p>
+
+      <div class="items-card">
+        <div class="card-head"><h3>À acheter</h3><span id="remainingLabel">0 article</span></div>
+        <ul class="items-list" id="itemsList"></ul>
+        <div class="empty-state" id="emptyState"><span class="empty-icon">🛒</span><strong>Votre liste est vide</strong><span>Ajoutez votre premier article juste au-dessus.</span></div>
+      </div>
+
+      <section class="checkout-card">
+        <div class="checkout-copy"><span class="checkout-icon">€</span><div><h3>Total des courses</h3><p>À renseigner après votre passage en caisse</p></div></div>
+        <label class="amount-field"><span class="sr-only">Montant total des courses en euros</span><input id="amountInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><span>€</span></label>
+      </section>
+
+      <button class="finish-button" id="finishButton" type="button"><span>Terminer les courses</span><span aria-hidden="true">→</span></button>
+      <p class="save-note"><span>✓</span> Votre liste est enregistrée automatiquement sur cet appareil.</p>
+    </section>
+
+    <section id="statsView" class="view hidden">
+      <div class="list-heading"><div><p class="eyebrow">VOTRE HISTORIQUE</p><h2>Les chiffres de vos courses</h2></div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-icon purple">↗</span><span class="stat-label">Listes terminées</span><strong id="statLists">0</strong><small>depuis le début</small></article>
+        <article class="stat-card"><span class="stat-icon green">€</span><span class="stat-label">Dépenses cumulées</span><strong id="statSpent">0 €</strong><small>sur vos listes terminées</small></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><span class="stat-label">Panier moyen</span><strong id="statAverage">0 €</strong><small>par liste</small></article>
+        <article class="stat-card"><span class="stat-icon blue">▦</span><span class="stat-label">Articles achetés</span><strong id="statItems">0</strong><small>au total</small></article>
+      </div>
+      <div class="history-card"><div class="card-head"><h3>Dernières listes</h3><span id="historyCount">0 liste</span></div><div id="historyList"></div><div class="empty-history" id="emptyHistory">Vos listes terminées apparaîtront ici.</div></div>
+      <p class="stats-note">Les statistiques sont calculées à partir des listes terminées sur cet appareil.</p>
+    </section>
+
+    <footer>ShoppingList <span>·</span> Vos courses, tout simplement</footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../app.js"></script>
+</body>
+</html>
