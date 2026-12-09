@@ -62,8 +62,16 @@
       const price = document.createElement('span'); price.className = 'history-price'; price.textContent = money(entry.amount);
       const restore = document.createElement('button'); restore.type = 'button'; restore.className = 'restore-button'; restore.textContent = 'Restaurer'; restore.setAttribute('aria-label', `Restaurer la liste du ${dateStrong.textContent}`);
       restore.addEventListener('click', () => restoreList(h.length - 1 - displayIndex));
-      row.append(date, main, price, restore); host.append(row);
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'delete-history-button'; remove.textContent = '×'; remove.setAttribute('aria-label', `Supprimer la liste du ${dateStrong.textContent}`);
+      remove.addEventListener('click', () => deleteArchivedList(h.length - 1 - displayIndex));
+      row.append(date, main, price, restore, remove); host.append(row);
     });
+  }
+  function deleteArchivedList(index) {
+    const entry = state.history[index];
+    if (!entry || !window.confirm('Supprimer définitivement cette liste archivée ?')) return;
+    state.history.splice(index, 1);
+    save(); renderStats(); showToast('Liste archivée supprimée.');
   }
   function restoreList(index) {
     const [entry] = state.history.splice(index, 1);
@@ -86,8 +94,9 @@
   $('amountInput').addEventListener('input', e => { state.active.amount = e.target.value; save(); });
   $('finishButton').addEventListener('click', () => {
     if (!state.active.items.length) { showToast('Ajoutez au moins un article avant de terminer.'); return; }
-    state.history.push({ date: state.active.date, store: state.active.store || '', amount: Number(state.active.amount) || 0, items: state.active.items.map(i => ({ ...i })) });
-    state.active = { date: localDate(), store: '', items: [], amount: '' }; save(); $('listDate').textContent = dateLabel(state.active.date); $('storeInput').value = ''; $('amountInput').value = ''; renderItems(); renderStats(); showToast('Liste enregistrée. À la prochaine !');
+    const finishedDate = localDate();
+    state.history.push({ date: finishedDate, store: state.active.store || '', amount: Number(state.active.amount) || 0, items: state.active.items.map(i => ({ ...i })) });
+    state.active = { date: finishedDate, store: '', items: [], amount: '' }; save(); $('listDate').textContent = dateLabel(state.active.date); $('storeInput').value = ''; $('amountInput').value = ''; renderItems(); renderStats(); showToast('Liste enregistrée. À la prochaine !');
   });
   document.querySelectorAll('.tab').forEach(button => button.addEventListener('click', () => {
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b === button));

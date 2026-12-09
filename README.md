@@ -16,7 +16,8 @@ Les listes et statistiques sont conservées dans le stockage local du navigateur
 - Ajout manuel ou vocal d’articles, quantité modifiable et suppression manuelle ou vocale.
 - Saisie du nom du magasin, conservé dans chaque liste archivée.
 - Date de la liste et montant total à saisir.
-- Terminer une liste l’archive et prépare une nouvelle liste vide.
+- Terminer une liste l’archive à la date du jour et prépare une nouvelle liste vide.
+- Supprimer une liste archivée après confirmation.
 - Restaurer une ancienne liste archivée ; la liste en cours est elle-même archivée si elle contient des données.
 - Statistiques des dépenses, du panier moyen, des listes et articles, avec historique récent.
 - Interface installable et utilisable hors connexion après le premier chargement.
